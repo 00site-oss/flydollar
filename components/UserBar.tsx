@@ -55,14 +55,11 @@ export function BalanceMenu({ up = false }: { up?: boolean }) {
 
 export function Account() {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-2">
       <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gold text-[13px] font-bold text-deep">
         {user.initial}
       </div>
       <span className="text-sm font-bold">{user.name}</span>
-      <button type="button" aria-label="Log out" title="Log out" className="ml-auto rounded p-1 text-gold">
-        <Icon name="logout" className="size-4 stroke-2" />
-      </button>
     </div>
   );
 }

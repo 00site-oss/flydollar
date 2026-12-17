@@ -16,7 +16,7 @@ export default function FlyDollarApp() {
   };
 
   return (
-    <div className="flex w-full max-w-[980px] flex-col overflow-hidden rounded-2xl border border-gold/40 bg-page shadow-[0_8px_32px_rgba(0,0,0,.45)]">
+    <div className="flex w-full max-w-[980px] flex-col overflow-hidden bg-page wide:rounded-2xl wide:border wide:border-gold/40 wide:shadow-[0_8px_32px_rgba(0,0,0,.45)]">
       <Header current={view} onSelect={select} />
 
       <main className="flex flex-1 flex-col items-center p-4 wide:p-6">

@@ -5,7 +5,7 @@ export type ViewId = "home" | "quiz" | "rewards" | "lets" | "start" | "send" | "
 export const user = { name: "demo", initial: "D", balance: "0.0", points: "0.0" };
 
 export const stats = [
-  { value: "12", label: "Tasks done" },
+  { value: "12", label: "Tasks Done" },
   { value: "$4.50", label: "Earned" },
 ];
 

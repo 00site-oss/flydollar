@@ -10,6 +10,8 @@ const paths = {
   lets: "M4 19V5M4 19h16M8 15l4-4 3 3 5-6",
   start: "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM10 8l6 4-6 4z",
   info: "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 11v5M12 8v.01",
+  lightbulb: "M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z",
+  menu: "M4 6h16M4 12h16M4 18h16",
 };
 
 export type IconName = keyof typeof paths;

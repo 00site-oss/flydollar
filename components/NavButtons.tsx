@@ -17,9 +17,9 @@ const styles = {
       "relative py-1 text-[#b9b0c8] hover:text-cream aria-[current=page]:text-gold aria-[current=page]:after:absolute aria-[current=page]:after:bottom-[-8px] aria-[current=page]:after:left-0 aria-[current=page]:after:h-[2px] aria-[current=page]:after:w-full aria-[current=page]:after:bg-gold",
   },
   tabs: {
-    nav: "fixed inset-x-0 bottom-0 z-50 flex justify-center gap-2 border-t border-line bg-deep px-1.5 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] wide:hidden",
+    nav: "fixed inset-x-0 bottom-0 z-50 flex justify-around border-t border-line bg-deep px-2 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom,0px))] wide:hidden",
     button:
-      "flex h-[58px] w-[72px] flex-col items-center justify-center gap-1 rounded-[10px] border border-line text-[11px] font-bold aria-[current=page]:border-gold aria-[current=page]:text-gold",
+      "flex h-[52px] w-16 flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#b9b0c8] aria-[current=page]:text-gold",
   },
 };
 
@@ -34,8 +34,8 @@ export default function NavButtons({ current, onSelect, variant }: Props) {
           aria-current={current === id ? "page" : undefined}
           className={styles[variant].button}
         >
-          {variant === "tabs" && <Icon name={id} className="size-[18px] stroke-[1.8]" />}
-          {label}
+          {variant === "tabs" && <Icon name={id} className="size-5 stroke-[1.8]" />}
+          {variant === "tabs" ? <span className="sr-only wide:not-sr-only">{label}</span> : label}
         </button>
       ))}
     </nav>
