@@ -8,13 +8,13 @@ const items = [
   { id: "help", label: "Help" },
 ] as const;
 
-type Props = { current: ViewId; onSelect: (view: ViewId) => void; variant: "sidebar" | "tabs" };
+type Props = { current: ViewId; onSelect: (view: ViewId) => void; variant: "top" | "tabs" };
 
 const styles = {
-  sidebar: {
-    nav: "flex flex-col gap-1 p-2.5",
+  top: {
+    nav: "hidden items-center gap-6 text-sm font-medium wide:flex",
     button:
-      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm hover:bg-panel aria-[current=page]:bg-panel aria-[current=page]:text-gold",
+      "relative py-1 text-[#b9b0c8] hover:text-cream aria-[current=page]:text-gold aria-[current=page]:after:absolute aria-[current=page]:after:bottom-[-8px] aria-[current=page]:after:left-0 aria-[current=page]:after:h-[2px] aria-[current=page]:after:w-full aria-[current=page]:after:bg-gold",
   },
   tabs: {
     nav: "fixed inset-x-0 bottom-0 z-50 flex justify-center gap-2 border-t border-line bg-deep px-1.5 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] wide:hidden",
@@ -34,7 +34,7 @@ export default function NavButtons({ current, onSelect, variant }: Props) {
           aria-current={current === id ? "page" : undefined}
           className={styles[variant].button}
         >
-          <Icon name={id} className="size-[18px] stroke-[1.8]" />
+          {variant === "tabs" && <Icon name={id} className="size-[18px] stroke-[1.8]" />}
           {label}
         </button>
       ))}
