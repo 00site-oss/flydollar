@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ViewId } from "@/lib/data";
 
 const rewards = [
@@ -33,11 +34,20 @@ export default function RewardsView({ onSelect }: { onSelect: (view: ViewId) => 
             key={reward.id}
             className="relative flex h-36 flex-col justify-between overflow-hidden rounded-xl border border-gold/40 bg-panel p-4"
           >
+            {/* FD logo background watermark */}
+            <Image
+              src="/fd-logo.png"
+              alt=""
+              width={120}
+              height={60}
+              className="pointer-events-none absolute -right-2 -bottom-2 h-16 w-auto opacity-[0.08]"
+            />
+
             {/* Brand name - large at top */}
-            <div className="text-xl font-bold tracking-wide text-gold">{reward.name}</div>
+            <div className="relative text-xl font-bold tracking-wide text-gold">{reward.name}</div>
 
             {/* Amount + points */}
-            <div>
+            <div className="relative">
               <div className="text-2xl font-bold text-cream">{reward.amount}</div>
               <div className="text-[11px] tracking-wider text-[#9a8fb0] uppercase">{reward.pts}</div>
             </div>
@@ -45,7 +55,7 @@ export default function RewardsView({ onSelect }: { onSelect: (view: ViewId) => 
             {/* REDEEM button - bottom right */}
             <button
               type="button"
-              className="absolute right-3 bottom-3 rounded-md border border-gold bg-gold px-3 py-1.5 text-xs font-bold tracking-wide text-deep"
+              className="absolute right-3 bottom-3 z-10 rounded-md border border-gold bg-gold px-3 py-1.5 text-xs font-bold tracking-wide text-deep"
             >
               REDEEM
             </button>
