@@ -12,7 +12,7 @@ export default function Header({ current, onSelect }: { current: ViewId; onSelec
       {/* Main header bar */}
       <header className="flex h-14 items-center justify-between border-b border-line px-4 wide:h-16 wide:px-6">
         <div className="flex items-center gap-6 wide:gap-8">
-          <Image src="/logo.png" alt="FlyDollar" width={140} height={28} priority className="h-7 w-auto" />
+          <Image src="/logo.png" alt="FlyDollar" width={200} height={40} priority className="h-9 w-auto wide:h-10" />
           <NavButtons current={current} onSelect={onSelect} variant="top" />
         </div>
         {/* Desktop: balance + account in header */}
