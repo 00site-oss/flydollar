@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "./Icon";
+import Icon, { type IconName } from "./Icon";
 import { cards, stats, type ViewId } from "@/lib/data";
 
 const tiles = [
-  { id: "quiz" as const, label: "Fun Quiz", icon: "quiz" },
-  { id: "rewards" as const, label: "Rewards", icon: "rewards" },
-  { id: "lets" as const, label: "Lets", icon: "lets" },
-  { id: "start" as const, label: "START", icon: "start" },
+  { id: "quiz" as const, label: "Fun Quiz", icon: "quiz" as IconName },
+  { id: "rewards" as const, label: "Rewards", icon: "rewards" as IconName },
+  { id: "lets" as const, label: "Lets", icon: "lets" as IconName },
+  { id: "start" as const, label: "START", icon: "start" as IconName },
 ];
 
 const subTabs = ["All Actions", "Completed Tasks", "Earnings", "History"] as const;
