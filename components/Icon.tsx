@@ -9,6 +9,7 @@ const paths = {
   rewards: "M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 17.8 5.7 21l2.3-7-6-4.6h7.6z",
   lets: "M4 19V5M4 19h16M8 15l4-4 3 3 5-6",
   start: "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM10 8l6 4-6 4z",
+  info: "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 11v5M12 8v.01",
 };
 
 export type IconName = keyof typeof paths;

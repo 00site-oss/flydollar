@@ -1,19 +1,22 @@
+// Desktop sidebar: logo, navigation, balance and account
 import Image from "next/image";
 import NavButtons from "./NavButtons";
-import type { ViewId } from "@/lib/data";
+import { Account } from "./UserBar";
+import { user, type ViewId } from "@/lib/data";
 
 export default function Header({ current, onSelect }: { current: ViewId; onSelect: (view: ViewId) => void }) {
   return (
-    <header className="rounded-t-[10px] border-b border-line bg-linear-to-b from-top to-deep wide:rounded-t-xl">
-      <div className="flex flex-col px-5 wide:flex-row wide:items-center">
-        <div className="flex justify-center pt-2.5 pb-1 wide:border-r-2 wide:border-line wide:py-3 wide:pr-6">
-          <Image src="/logo.png" alt="FlyDollar" width={918} height={187} priority className="h-auto w-[150px] wide:w-[220px]" />
+    <header className="hidden w-[200px] shrink-0 flex-col border-r border-line bg-deep wide:flex wide:rounded-l-2xl">
+      <div className="flex h-16 items-center justify-center border-b border-line px-4">
+        <Image src="/logo.png" alt="FlyDollar" width={918} height={187} priority className="h-auto w-[140px]" />
+      </div>
+      <NavButtons current={current} onSelect={onSelect} variant="sidebar" />
+      <div className="mt-auto flex flex-col gap-3 border-t border-line p-4">
+        <div className="text-sm font-bold">
+          <span className="mr-2 text-gold">$</span>
+          {user.balance}
         </div>
-        <NavButtons
-          current={current}
-          onSelect={onSelect}
-          className="hidden flex-1 items-center justify-end gap-2 py-[18px] pl-7 wide:flex"
-        />
+        <Account />
       </div>
     </header>
   );

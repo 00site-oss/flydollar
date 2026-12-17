@@ -18,7 +18,7 @@ Production: `npm run build && npm start`
 ## Structure
 
 - `app/` - layout, page, theme colors (`globals.css`)
-- `components/` - header, user bar, home view, section view, navigation, icons
+- `components/` - sidebar (Header), balance and account (UserBar), home and section views, navigation, icons
 - `lib/data.ts` - all demo text and numbers
 - `public/logo.png` - logo
 

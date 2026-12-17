@@ -10,7 +10,7 @@ export default function SectionView({ title, items, onBack }: Props) {
       >
         ← Back
       </button>
-      <h2 className="mb-4 text-center text-2xl font-bold text-gold">{title}</h2>
+      <h2 className="mb-4 text-center text-2xl font-bold text-gold wide:hidden">{title}</h2>
       <div className="flex flex-col gap-2.5">
         {items.map(([name, detail]) => (
           <div key={name} className="flex items-center justify-between rounded-[10px] border border-line bg-black/20 p-3.5">

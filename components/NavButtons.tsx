@@ -8,21 +8,34 @@ const items = [
   { id: "help", label: "Help" },
 ] as const;
 
-type Props = { current: ViewId; onSelect: (view: ViewId) => void; className: string };
+type Props = { current: ViewId; onSelect: (view: ViewId) => void; variant: "sidebar" | "tabs" };
 
-export default function NavButtons({ current, onSelect, className }: Props) {
+const styles = {
+  sidebar: {
+    nav: "flex flex-col gap-1 p-2.5",
+    button:
+      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm hover:bg-panel aria-[current=page]:bg-panel aria-[current=page]:text-gold",
+  },
+  tabs: {
+    nav: "fixed inset-x-0 bottom-0 z-50 flex justify-center gap-2 border-t border-line bg-deep px-1.5 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] wide:hidden",
+    button:
+      "flex h-[58px] w-[72px] flex-col items-center justify-center gap-1 rounded-[10px] border border-line text-[11px] font-bold aria-[current=page]:border-gold aria-[current=page]:text-gold",
+  },
+};
+
+export default function NavButtons({ current, onSelect, variant }: Props) {
   return (
-    <nav aria-label="Main" className={className}>
+    <nav aria-label="Main" className={styles[variant].nav}>
       {items.map(({ id, label }) => (
         <button
           key={id}
           type="button"
           onClick={() => onSelect(id)}
           aria-current={current === id ? "page" : undefined}
-          className="flex h-[62px] w-[68px] flex-none flex-col items-center rounded-[10px] border border-line bg-black/20 text-[11px] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_2px_4px_rgba(0,0,0,.3)] transition-all hover:border-gold hover:text-gold aria-[current=page]:border-gold aria-[current=page]:text-gold"
+          className={styles[variant].button}
         >
-          <Icon name={id} className="my-1.5 size-5 stroke-[1.8]" />
-          <span className="self-stretch border-t-2 border-line py-0.5">{label}</span>
+          <Icon name={id} className="size-[18px] stroke-[1.8]" />
+          {label}
         </button>
       ))}
     </nav>
