@@ -3,12 +3,12 @@
 import type { ViewId } from "@/lib/data";
 
 const rewards = [
-  { id: "paypal-5", name: "PayPal", amount: "$5", pts: "500 pts", logo: "PP" },
-  { id: "paypal-10", name: "PayPal", amount: "$10", pts: "1000 pts", logo: "PP" },
-  { id: "amazon-10", name: "Amazon", amount: "$10", pts: "1000 pts", logo: "A" },
-  { id: "amazon-25", name: "Amazon", amount: "$25", pts: "2500 pts", logo: "A" },
-  { id: "visa-25", name: "Visa", amount: "$25", pts: "2500 pts", logo: "V" },
-  { id: "gift-50", name: "Gift Card", amount: "$50", pts: "5000 pts", logo: "GC" },
+  { id: "paypal-5", name: "PAYPAL", amount: "$5", pts: "500 pts" },
+  { id: "paypal-10", name: "PAYPAL", amount: "$10", pts: "1000 pts" },
+  { id: "amazon-10", name: "AMAZON", amount: "$10", pts: "1000 pts" },
+  { id: "amazon-25", name: "AMAZON", amount: "$25", pts: "2500 pts" },
+  { id: "visa-25", name: "VISA", amount: "$25", pts: "2500 pts" },
+  { id: "gift-50", name: "GIFT CARD", amount: "$50", pts: "5000 pts" },
 ];
 
 export default function RewardsView({ onSelect }: { onSelect: (view: ViewId) => void }) {
@@ -31,26 +31,21 @@ export default function RewardsView({ onSelect }: { onSelect: (view: ViewId) => 
         {rewards.map((reward) => (
           <div
             key={reward.id}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-br from-panel to-deep p-4 shadow-[0_4px_20px_rgba(0,0,0,.4)] transition-all hover:border-gold/60 hover:shadow-[0_8px_30px_rgba(233,194,122,.15)]"
+            className="relative flex h-36 flex-col justify-between overflow-hidden rounded-xl border border-gold/40 bg-panel p-4"
           >
-            {/* Logo area */}
-            <div className="mb-3 flex h-16 items-center justify-center rounded-xl bg-black/30">
-              <div className="flex size-12 items-center justify-center rounded-lg bg-gold/20 text-lg font-bold text-gold">
-                {reward.logo}
-              </div>
+            {/* Brand name - large at top */}
+            <div className="text-xl font-bold tracking-wide text-gold">{reward.name}</div>
+
+            {/* Amount + points */}
+            <div>
+              <div className="text-2xl font-bold text-cream">{reward.amount}</div>
+              <div className="text-[11px] tracking-wider text-[#9a8fb0] uppercase">{reward.pts}</div>
             </div>
 
-            {/* Reward name */}
-            <div className="text-center">
-              <div className="text-sm font-medium text-[#b9b0c8]">{reward.name}</div>
-              <div className="mt-0.5 text-xl font-bold text-gold">{reward.amount}</div>
-              <div className="mt-1 text-[11px] tracking-wide text-[#9a8fb0] uppercase">{reward.pts}</div>
-            </div>
-
-            {/* Redeem button */}
+            {/* REDEEM button - bottom right */}
             <button
               type="button"
-              className="mt-4 w-full rounded-lg bg-gold py-2 text-xs font-bold tracking-wide text-deep transition-transform group-hover:scale-[1.02]"
+              className="absolute right-3 bottom-3 rounded-md border border-gold bg-gold px-3 py-1.5 text-xs font-bold tracking-wide text-deep"
             >
               REDEEM
             </button>
