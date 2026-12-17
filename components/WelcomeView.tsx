@@ -8,11 +8,8 @@ export default function WelcomeView({ onSelect }: { onSelect: (view: ViewId) => 
     <div className="flex w-full max-w-[640px] flex-col items-center justify-center gap-6 px-4 py-12 text-center">
       <p className="text-lg font-medium text-gold">Welcome to</p>
 
-      <div className="flex items-center gap-3">
-        <Image src="/logo.png" alt="" width={56} height={56} className="h-14 w-auto" />
-        <span className="text-4xl font-bold tracking-tight text-cream">
-          Fly<span className="text-gold">Dollar</span>
-        </span>
+      <div className="flex items-center justify-center">
+        <Image src="/logo.png" alt="FlyDollar" width={280} height={70} priority className="h-16 w-auto" />
       </div>
 
       <p className="max-w-md text-base leading-relaxed text-[#ddd6e8]">
