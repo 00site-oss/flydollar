@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-page: #1b0b2e;
+  --color-deep: #12071f;
+  --color-top: #32145a;
+  --color-gold: #e9c27a;
+  --color-cream: #fff8f1;
+  --color-line: #e9c27a66;
+  --color-drop: #0d0517;
+  --font-sans: var(--font-quicksand), system-ui, sans-serif;
+  /* Phone layout applies at 720px and below */
+  --breakpoint-wide: 721px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-cream);
+    font-weight: 500;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cream);
+    outline-offset: 2px;
+  }
+}
