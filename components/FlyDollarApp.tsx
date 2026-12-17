@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Header from "./Header";
+import WelcomeView from "./WelcomeView";
 import HomeView from "./HomeView";
 import NavButtons from "./NavButtons";
 import SectionView from "./SectionView";
@@ -20,10 +21,10 @@ export default function FlyDollarApp() {
       <Header current={view} onSelect={select} />
 
       <main className="flex flex-1 flex-col items-center p-4 wide:p-6">
-        {view === "home" ? (
-          <HomeView onSelect={select} />
-        ) : (
-          <SectionView {...views[view]} onBack={() => select("home")} />
+        {view === "home" && <WelcomeView onSelect={select} />}
+        {view === "dashboard" && <HomeView onSelect={select} />}
+        {view !== "home" && view !== "dashboard" && (
+          <SectionView {...views[view]} onBack={() => select("dashboard")} />
         )}
       </main>
 

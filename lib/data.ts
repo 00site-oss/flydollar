@@ -1,6 +1,6 @@
 // All demo content lives here. Replace it with real data when you connect a backend.
 
-export type ViewId = "home" | "quiz" | "rewards" | "lets" | "start" | "send" | "cards" | "help";
+export type ViewId = "home" | "dashboard" | "quiz" | "rewards" | "lets" | "start" | "send" | "cards" | "help";
 
 export const user = { name: "demo", initial: "D", balance: "0.0", points: "0.0" };
 
@@ -20,7 +20,7 @@ export const cards = [
   },
 ];
 
-export const views: Record<Exclude<ViewId, "home">, { title: string; items: [string, string][] }> = {
+export const views: Record<Exclude<ViewId, "home" | "dashboard">, { title: string; items: [string, string][] }> = {
   quiz: { title: "Fun Quiz", items: [["Daily Trivia", "5 pts"], ["Brand Quiz", "10 pts"], ["Quick Poll", "3 pts"]] },
   rewards: { title: "Rewards", items: [["$5 PayPal", "500 pts"], ["$10 Amazon", "1000 pts"], ["$25 Gift Card", "2500 pts"]] },
   lets: { title: "Lets", items: [["Invite Friends", "Earn 50 pts each"], ["Daily Check-in", "5 pts"], ["Share on Social", "10 pts"]] },

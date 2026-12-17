@@ -2,10 +2,10 @@ import Icon from "./Icon";
 import type { ViewId } from "@/lib/data";
 
 const items = [
-  { id: "home", label: "Home" },
-  { id: "send", label: "Send" },
-  { id: "cards", label: "Cards" },
-  { id: "help", label: "Help" },
+  { id: "home" as const, label: "Home" },
+  { id: "send" as const, label: "Send" },
+  { id: "cards" as const, label: "Cards" },
+  { id: "help" as const, label: "Help" },
 ] as const;
 
 type Props = { current: ViewId; onSelect: (view: ViewId) => void; variant: "top" | "tabs" };
@@ -31,7 +31,7 @@ export default function NavButtons({ current, onSelect, variant }: Props) {
           key={id}
           type="button"
           onClick={() => onSelect(id)}
-          aria-current={current === id ? "page" : undefined}
+          aria-current={current === id || (id === "home" && current === "dashboard") ? "page" : undefined}
           className={styles[variant].button}
         >
           {variant === "tabs" && <Icon name={id} className="size-5 stroke-[1.8]" />}
